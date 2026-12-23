@@ -2,42 +2,47 @@ name: build-ipa
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [ main ]
+
 jobs:
-  ios:
-    runs-on: macos-15
+  build:
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
-
-      - name: Select newest Xcode
-        run: |
-          ls /Applications | grep -E 'Xcode' || true
-          NEW=$(ls /Applications | grep -E '^Xcode_[0-9]+' | sort -V | tail -1)
-          echo "select: $NEW"
-          if [ -n "$NEW" ]; then sudo xcode-select -s "/Applications/$NEW"; fi
-          xcodebuild -version
 
       - name: Install XcodeGen
         run: brew install xcodegen
 
-      - name: Generate project
+      - name: Generate Xcode project
         run: xcodegen generate
 
-      - name: Build
+      - name: Build unsigned app
         run: |
-          xcodebuild -project MusicPlayer.xcodeproj -scheme MusicPlayer \
-            -sdk iphoneos -configuration Release -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          xcodebuild \
+            -project MusicPlayer.xcodeproj \
+            -scheme MusicPlayer \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath ./out \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_ENTITLEMENTS="" \
+            ONLY_ACTIVE_ARCH=NO \
+            ARCHS=arm64 \
+            build
 
-      - name: Package ipa
+      - name: Package IPA
         run: |
-          ls build/Build/Products/Release-iphoneos
+          APP="out/Build/Products/Release-iphoneos/MusicPlayer.app"
+          ls -la "$APP"
           mkdir -p Payload
-          cp -R build/Build/Products/Release-iphoneos/MusicPlayer.app Payload/
-          zip -qr MusicPlayer-v1.0.ipa Payload
-          ls -lh MusicPlayer-v1.0.ipa
+          cp -R "$APP" Payload/
+          zip -qry MusicPlayer-v1.0.ipa Payload
+          ls -la MusicPlayer-v1.0.ipa
 
       - uses: actions/upload-artifact@v4
         with:
           name: MusicPlayer-v1.0-ipa
           path: MusicPlayer-v1.0.ipa
+          if-no-files-found: error
