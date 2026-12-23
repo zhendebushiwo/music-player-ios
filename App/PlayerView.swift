@@ -111,7 +111,9 @@ struct PlayerView: View {
             .padding(.bottom, 24)
         }
         .sheet(isPresented: $showTheme) {
-            ThemePickerView()
+            NavigationStack {
+                ThemePickerView()
+            }
         }
     }
 
