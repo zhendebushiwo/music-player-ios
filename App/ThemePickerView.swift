@@ -33,8 +33,7 @@ struct ThemePickerView: View {
                                 .foregroundColor(theme.secondary)
                         }
                         .padding(14)
-                        .background(t.card)
-                        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                        .glassPanel(theme: t, radius: 20)
                         .overlay(
                             RoundedRectangle(cornerRadius: 20, style: .continuous)
                                 .strokeBorder(themeStore.selectedID == t.id ? t.accent : Color.clear, lineWidth: 2)

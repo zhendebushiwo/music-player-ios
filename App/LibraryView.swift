@@ -36,8 +36,7 @@ struct LibraryView: View {
                         .foregroundColor(theme.primary)
                 }
                 .padding(14)
-                .background(theme.card)
-                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .glassPanel(theme: theme, radius: 16)
                 .padding(.horizontal, 20)
                 .padding(.top, 12)
 

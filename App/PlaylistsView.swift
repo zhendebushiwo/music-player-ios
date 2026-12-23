@@ -60,6 +60,7 @@ struct PlaylistsView: View {
                                     }
                                 }
                                 .foregroundColor(theme.primary)
+                                .glassPanel(theme: theme, radius: 20)
                             }
                         }
                         .padding(20)

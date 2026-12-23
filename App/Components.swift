@@ -1,5 +1,38 @@
 import SwiftUI
 
+// MARK: - 玻璃面板（iOS 27 液态玻璃质感）
+
+struct GlassPanel: ViewModifier {
+    let theme: PlayerTheme
+    var corner: CGFloat = 20
+
+    func body(content: Content) -> some View {
+        content
+            .background {
+                RoundedRectangle(cornerRadius: corner, style: .continuous)
+                    .fill(.ultraThinMaterial)
+                    .overlay {
+                        RoundedRectangle(cornerRadius: corner, style: .continuous)
+                            .fill(theme.card.opacity(0.32))
+                    }
+                    .overlay {
+                        RoundedRectangle(cornerRadius: corner, style: .continuous)
+                            .strokeBorder(
+                                LinearGradient(colors: [Color.white.opacity(0.5), Color.white.opacity(0.08)],
+                                               startPoint: .top, endPoint: .bottom),
+                                lineWidth: 1)
+                    }
+            }
+            .shadow(color: Color.black.opacity(0.12), radius: 16, y: 8)
+    }
+}
+
+extension View {
+    func glassPanel(theme: PlayerTheme, radius: CGFloat = 20) -> some View {
+        modifier(GlassPanel(theme: theme, corner: radius))
+    }
+}
+
 // MARK: - 封面（渐变字母）
 
 struct ArtworkView: View {
@@ -87,9 +120,7 @@ struct MiniPlayerBar: View {
                     }
                 }
                 .padding(14)
-                .background(theme.card)
-                .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-                .shadow(color: Color.black.opacity(0.12), radius: 16, y: 8)
+                .glassPanel(theme: theme, radius: 20)
             }
         }
     }

@@ -39,8 +39,7 @@ struct SettingsView: View {
                             .foregroundColor(theme.secondary)
                     }
                     .padding(16)
-                    .background(theme.card)
-                    .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                    .glassPanel(theme: theme, radius: 20)
                 }
                 .padding(.horizontal, 16)
 
@@ -56,8 +55,7 @@ struct SettingsView: View {
                         .foregroundColor(theme.secondary)
                 }
                 .padding(16)
-                .background(theme.card)
-                .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                .glassPanel(theme: theme, radius: 20)
                 .padding(.horizontal, 16)
 
                 VStack(alignment: .leading, spacing: 10) {
@@ -72,8 +70,7 @@ struct SettingsView: View {
                         .foregroundColor(theme.secondary)
                 }
                 .padding(16)
-                .background(theme.card)
-                .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                .glassPanel(theme: theme, radius: 20)
                 .padding(.horizontal, 16)
             }
             .padding(.bottom, 24)

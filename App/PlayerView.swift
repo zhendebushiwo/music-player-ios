@@ -152,6 +152,7 @@ struct PlayerView: View {
                         .padding(.vertical, 16)
                     }
                     .frame(height: 260)
+                    .glassPanel(theme: theme, radius: 20)
                     .onChange(of: player.currentLyricIndex) { _, idx in
                         if idx >= 0, lines.indices.contains(idx) {
                             proxy.scrollTo(lines[idx].id, anchor: .center)
